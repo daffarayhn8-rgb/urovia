@@ -1,0 +1,10 @@
+{
+  "name": "UROVIA – Pendamping Belajar Medis AI",
+  "short_name": "UROVIA",
+  "description": "Platform pembelajaran kedokteran berbasis AI untuk Blok Sistem Genitourinari.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7FAFC",
+  "theme_color": "#102A43",
+  "lang": "id"
+}

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="UROVIA – Pendamping Belajar Medis AI untuk mahasiswa kedokteran Blok Sistem Genitourinari. Jelajahi, pahami patofisiologi, simulasi kasus klinis, kuis, dan flashcard SRS." />
+  <meta name="theme-color" content="#102A43" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="UROVIA – Pendamping Belajar Medis AI" />
+  <meta property="og:description" content="Jelajahi. Pahami. Diagnosis. Platform pembelajaran kedokteran Blok Sistem Genitourinari berbasis Gemini AI." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102A43'/%3E%3Cpath d='M24 14c-8 0-12 6-12 13 0 6 3 10 7 13v9a4 4 0 0 0 4 4h3M40 14c8 0 12 6 12 13 0 6-3 10-7 13v9a4 4 0 0 1-4 4h-3' fill='none' stroke='%2319B5A5' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='29' r='5' fill='%2342C6E8'/%3E%3C/svg%3E" />
+  <title>UROVIA – Pendamping Belajar Medis AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="studio-layout">
+    <!-- Bilah Pengalih Layar & Responsif -->
+    <header class="studio-topbar">
+      <div class="studio-brand">
+        <div class="studio-brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4c-3.5 0-5 2.5-5 5.5 0 2.5 1.3 4.3 3 5.5v4a2 2 0 0 0 2 2h1"/>
+            <path d="M15 4c3.5 0 5 2.5 5 5.5 0 2.5-1.3 4.3-3 5.5v4a2 2 0 0 1-2 2h-1"/>
+            <circle cx="12" cy="11" r="2.2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="studio-brand-title">UROVIA – Pendamping Belajar Medis AI</div>
+          <div class="studio-brand-sub">Jelajahi. Pahami. Diagnosis. • Platform Blok Sistem Genitourinari</div>
+        </div>
+      </div>
+
+      <nav class="studio-nav-pills" aria-label="Navigasi Layar">
+        <button class="studio-pill active" data-jump="onboarding">1. Masuk</button>
+        <button class="studio-pill" data-jump="home">2. Beranda</button>
+        <button class="studio-pill" data-jump="learn">3. Modul (11)</button>
+        <button class="studio-pill" data-jump="tutor">4. Tutor AI</button>
+        <button class="studio-pill" data-jump="cases">5. Kasus</button>
+        <button class="studio-pill" data-jump="quiz">6. Kuis</button>
+        <button class="studio-pill" data-jump="flashcards">7. Flashcard</button>
+        <button class="studio-pill" data-jump="progress">8. Progres</button>
+        <button class="studio-pill" data-jump="profile">9. Profil</button>
+      </nav>
+
+      <div class="studio-actions">
+        <button class="studio-icon-btn" id="studio-layout-btn" title="Beralih antara Bingkai iPhone dan Tampilan Web Desktop">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span id="studio-layout-label">Tampilan Desktop</span>
+        </button>
+        <button class="studio-icon-btn" id="studio-dark-btn" title="Mode Gelap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Mode Gelap</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="studio-stage">
+      <main class="iphone-chassis" aria-label="Aplikasi Mobile Urovia">
+        <div class="phone-screen" id="phone-screen">
+          <!-- Sidebar Responsif Desktop -->
+          <aside class="desktop-sidebar hidden" id="desktop-sidebar" aria-label="Navigasi Desktop">
+            <div style="display:flex;align-items:center;gap:10px;padding:4px 6px 14px;border-bottom:1px solid var(--border);margin-bottom:8px;">
+              <div class="urovia-logo-icon" style="width:36px;height:36px;border-radius:11px;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4c-3.5 0-5 2.5-5 5.5 0 2.5 1.3 4.3 3 5.5v4a2 2 0 0 0 2 2h1"/><path d="M15 4c3.5 0 5 2.5 5 5.5 0 2.5-1.3 4.3-3 5.5v4a2 2 0 0 1-2 2h-1"/><circle cx="12" cy="11" r="2.2"/></svg>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-weight:800;font-size:15px;">UROVIA</div>
+                <div style="font-size:10.5px;color:var(--teal);font-weight:600;">Medis AI Genitourinari</div>
+              </div>
+            </div>
+            <button class="sidebar-nav-btn active" data-side-nav="home">🏠 Beranda</button>
+            <button class="sidebar-nav-btn" data-side-nav="learn">📚 Modul Belajar</button>
+            <button class="sidebar-nav-btn" data-side-nav="tutor">🤖 Tutor Medis AI</button>
+            <button class="sidebar-nav-btn" data-side-nav="cases">🩺 Simulasi Kasus</button>
+            <button class="sidebar-nav-btn" data-side-nav="quiz">📝 Kuis &amp; Ujian</button>
+            <button class="sidebar-nav-btn" data-side-nav="flashcards">🗂️ Flashcard (SRS)</button>
+            <button class="sidebar-nav-btn" data-side-nav="progress">📊 Progres Belajar</button>
+            <button class="sidebar-nav-btn" data-side-nav="profile">👤 Profil &amp; Pengaturan</button>
+          </aside>
+
+          <!-- Bilah Status iOS -->
+          <div class="ios-statusbar" id="ios-statusbar">
+            <span>09:41</span>
+            <div class="dynamic-island" aria-hidden="true">
+              <div class="dynamic-island-lens"></div>
+            </div>
+            <div class="ios-status-icons" aria-hidden="true">
+              <svg width="15" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="1" y="7" width="3" height="5" rx="1"/><rect x="6" y="5" width="3" height="7" rx="1"/><rect x="11" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="2.5" height="12" rx="1"/></svg>
+              <svg width="15" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 6c5.5-5 14.5-5 20 0"/><path d="M5.5 10c3.6-3.3 9.4-3.3 13 0"/><circle cx="12" cy="14.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+              <svg width="22" height="12" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="currentColor"/><path d="M24 4.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+          <div class="app-viewport" id="app-viewport">
+            <!-- 1. LAYAR ONBOARDING -->
+            <section class="screen active" id="screen-onboarding">
+              <div class="onboarding-wrap">
+                <div>
+                  <div class="urovia-brand-lockup">
+                    <div class="urovia-logo">
+                      <div class="urovia-logo-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M9 4c-3.5 0-5 2.5-5 5.5 0 2.5 1.3 4.3 3 5.5v4a2 2 0 0 0 2 2h1"/>
+                          <path d="M15 4c3.5 0 5 2.5 5 5.5 0 2.5-1.3 4.3-3 5.5v4a2 2 0 0 1-2 2h-1"/>
+                          <circle cx="12" cy="11" r="2.2"/>
+                        </svg>
+                      </div>
+                      <div>
+                        <div class="urovia-wordmark">UROVIA</div>
+                        <div class="urovia-tagline">Jelajahi. Pahami. Diagnosis.</div>
+                      </div>
+                    </div>
+                    <span class="badge badge-teal">Blok GU AI</span>
+                  </div>
+
+                  <div class="onboarding-hero-card">
+                    <img src="assets/urinary-system.jpg" alt="Ilustrasi medis ginjal, ureter, dan kandung kemih manusia" class="onboarding-hero-img" />
+                    <div class="hero-floating-chip">
+                      <span><strong>11 Modul GU</strong> • Kasus Klinis &amp; Tutor AI</span>
+                      <span class="badge badge-cyan" style="background:rgba(66,198,232,0.22);color:#7DD3FC;">KDIGO 2024</span>
+                    </div>
+                  </div>
+
+                  <div class="onboarding-copy">
+                    <h1>Cara Lebih Cerdas <span>Belajar Kedokteran.</span></h1>
+                    <p>Kuasai Blok Sistem Genitourinari dengan penjelasan patofisiologi bertahap berbasis AI, simulasi kasus klinis, pencitraan diagnostik, dan flashcard pengulangan berjarak.</p>
+                  </div>
+                </div>
+
+                <div class="onboarding-actions">
+                  <button class="btn btn-primary" id="btn-get-started">
+                    <span>Mulai Belajar</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                  <button class="btn btn-outline" id="btn-sign-in">Masuk / Daftar Akun Mahasiswa</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. DASBOR BERANDA -->
+            <section class="screen" id="screen-home">
+              <div class="home-top-bar">
+                <div class="greeting-wrap">
+                  <h2 id="home-greeting">Selamat Pagi, Mahasiswa Kedokteran!</h2>
+                  <p id="home-subgreeting">Maya Putri • Blok Sistem Genitourinari</p>
+                </div>
+                <div class="home-top-right">
+                  <div class="streak-pill" title="Runtutan belajar harian">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#EA580C" stroke="#EA580C" stroke-width="1.5"><path d="M12 2c.5 4-2 6-2 9a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2.5-6 0 2-1 3-2 3-1 0-1.5-2.5-1.5-6Z"/></svg>
+                    <span id="home-streak-val">14 hr</span>
+                  </div>
+                  <button class="avatar-btn" id="home-avatar-btn" data-nav="profile" aria-label="Buka Profil Mahasiswa">MP</button>
+                </div>
+              </div>
+
+              <div class="pad-x">
+                <div class="progress-hero-card">
+                  <div style="flex:1;">
+                    <span class="badge" style="background:rgba(255,255,255,0.16);color:#E0F2FE;margin-bottom:7px;">Blok Sistem Genitourinari</span>
+                    <h3 id="home-topics-count" style="font-family:var(--font-display);font-size:17px;font-weight:700;margin-bottom:4px;">3 dari 11 Topik Selesai</h3>
+                    <p id="home-daily-goal-text" style="font-size:12px;opacity:0.84;margin-bottom:10px;">Target Harian: <strong>38 / 45 mnt</strong> hari ini</p>
+                    <div class="progress-track" style="background:rgba(255,255,255,0.2);height:6px;">
+                      <div class="progress-fill" id="home-daily-bar" style="width:84%;background:#42C6E8;"></div>
+                    </div>
+                  </div>
+                  <div class="progress-ring-wrap">
+                    <svg width="76" height="76" viewBox="0 0 76 76">
+                      <circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="7"/>
+                      <circle id="home-ring-circle" cx="38" cy="38" r="31" fill="none" stroke="#42C6E8" stroke-width="7" stroke-linecap="round"
+                        stroke-dasharray="194.8" stroke-dashoffset="70.1" transform="rotate(-90 38 38)"/>
+                    </svg>
+                    <div class="progress-ring-label"><span id="home-ring-pct" style="font-size:16px;opacity:1;">64%</span><span>Penguasaan</span></div>
+                  </div>
+                </div>
+
+                <div class="section-header">
+                  <span class="section-title">Lanjutkan Belajar</span>
+                  <button class="section-link" data-nav="learn">Semua 11 Topik →</button>
+                </div>
+                <div class="card" style="display:flex;align-items:center;gap:12px;">
+                  <div class="module-illus" style="background:rgba(66,198,232,0.14);color:#0284C7;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <strong id="home-continue-title" style="font-size:14px;">Gangguan Ginjal Akut (AKI)</strong>
+                      <span class="badge badge-cyan" id="home-aki-pct">75%</span>
+                    </div>
+                    <p id="home-continue-sub" style="font-size:11.5px;color:var(--text-secondary);margin:3px 0 8px;">Stadium KDIGO, FENa &amp; Prerenal vs. ATN</p>
+                    <div class="progress-track"><div class="progress-fill" id="home-aki-bar" style="width:75%;"></div></div>
+                  </div>
+                  <button class="btn btn-teal btn-sm" id="btn-resume-aki">Lanjut</button>
+                </div>
+
+                <div class="ai-quick-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <div style="width:38px;height:38px;border-radius:12px;background:var(--grad-teal);color:#fff;display:grid;place-items:center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 1 6 6c0 2.4-1.4 4.5-3.5 5.4V17h-5v-2.6A6 6 0 0 1 12 3Z"/><path d="M9.5 21h5"/></svg>
+                      </div>
+                      <div>
+                        <strong style="font-size:14.5px;display:block;">Tutor Medis AI Urovia</strong>
+                        <span style="font-size:11.5px;color:var(--text-secondary);">Patofisiologi, DDx, Lab &amp; Referensi</span>
+                      </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" data-nav="tutor">Tanya AI</button>
+                  </div>
+                  <div class="ai-prompt-chips">
+                    <button class="ai-mini-chip" data-tutor-prompt="Jelaskan patofisiologi AKI secara bertahap.">Patofisiologi AKI</button>
+                    <button class="ai-mini-chip" data-tutor-prompt="Apa perbedaan sindrom nefritik dan sindrom nefrotik?">Nefritik vs Nefrotik</button>
+                    <button class="ai-mini-chip" data-tutor-prompt="Jelaskan mekanisme terjadinya proteinuria.">Mekanisme proteinuria</button>
+                  </div>
+                </div>
+
+                <div class="quick-tools-grid">
+                  <button class="quick-tool-tile" data-nav="cases">
+                    <div class="tool-icon-box" style="background:rgba(25,181,165,0.14);color:var(--teal);">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6"/><path d="M12 9v6"/><rect x="3" y="4" width="18" height="16" rx="4"/></svg>
+                    </div>
+                    <strong>Simulasi Kasus</strong>
+                    <span id="home-cases-sub">4 Kasus Klinis</span>
+                  </button>
+                  <button class="quick-tool-tile" data-nav="flashcards">
+                    <div class="tool-icon-box" style="background:rgba(79,70,229,0.12);color:#4F46E5;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="16" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v12"/></svg>
+                    </div>
+                    <strong>Flashcard</strong>
+                    <span id="home-fc-due">14 Kartu Tersedia</span>
+                  </button>
+                  <button class="quick-tool-tile" data-nav="progress">
+                    <div class="tool-icon-box" style="background:rgba(217,119,6,0.13);color:#D97706;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+                    </div>
+                    <strong>Analitik</strong>
+                    <span id="home-acc-sub">86.4% Akurasi</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="section-header pad-x">
+                <span class="section-title">Topik Rekomendasi</span>
+                <button class="section-link" data-nav="learn">Jelajahi →</button>
+              </div>
+              <div class="h-scroll-row" id="home-recommended-row"></div>
+
+              <div class="pad-x">
+                <div class="section-header">
+                  <span class="section-title">Kuis Mendatang</span>
+                  <button class="section-link" data-nav="quiz">Mulai Ujian →</button>
+                </div>
+                <div class="card-sm" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                  <div>
+                    <span class="badge badge-warning" style="margin-bottom:5px;">2 Hari Lagi</span>
+                    <strong style="display:block;font-size:13.5px;">Evaluasi Formatif Blok GU</strong>
+                    <span style="font-size:11.5px;color:var(--text-secondary);">12 Soal • Vignette Klinis + USG Ginjal</span>
+                  </div>
+                  <button class="btn btn-outline btn-sm" data-nav="quiz">Latihan</button>
+                </div>
+
+                <div class="section-header">
+                  <span class="section-title">Statistik Belajar</span>
+                  <button class="section-link" data-nav="progress">Laporan Lengkap →</button>
+                </div>
+                <div class="stats-mini-grid">
+                  <div class="stat-box">
+                    <div class="stat-val" id="home-stat-hours">42.5j</div>
+                    <div class="stat-lbl">Total Jam</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-val" id="home-stat-acc">86.4%</div>
+                    <div class="stat-lbl">Akurasi Kuis</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-val" id="home-stat-cards">142</div>
+                    <div class="stat-lbl">Kartu Dikuasai</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. MODUL PEMBELAJARAN -->
+            <section class="screen" id="screen-learn">
+              <div class="app-header">
+                <div>
+                  <h2 class="page-title">Modul Belajar GU</h2>
+                  <p class="page-subtitle">11 Topik Terstruktur Sistem Genitourinari</p>
+                </div>
+                <button class="icon-circle-btn" data-nav="cases" title="Buka Simulasi Kasus Klinis">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+                </button>
+              </div>
+
+              <div class="search-bar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="module-search-input" placeholder="Cari AKI, PGK, BPH, Urolitiasis, ISK..." />
+              </div>
+
+              <div class="chip-row" id="module-filter-chips">
+                <button class="chip active" data-filter="All">Semua (11)</button>
+                <button class="chip" data-filter="Ginjal">Ginjal</button>
+                <button class="chip" data-filter="Urologi">Urologi</button>
+                <button class="chip" data-filter="Reproduksi">Reproduksi</button>
+                <button class="chip" data-filter="Sedang Berjalan">Berjalan</button>
+              </div>
+
+              <div class="anatomy-banner">
+                <img src="assets/renal-anatomy.jpg" onerror="this.src='assets/urinary-system.jpg'" alt="Ilustrasi anatomi potongan koronal ginjal" />
+                <div style="flex:1;">
+                  <span class="badge badge-teal" style="margin-bottom:4px;">Atlas Interaktif</span>
+                  <strong style="display:block;font-size:13.5px;">Alat Klinis &amp; Simulasi Kasus</strong>
+                  <p style="font-size:11.5px;color:var(--text-secondary);margin:3px 0 8px;">Latih vignette pasien &amp; flashcard SRS bersamaan dengan modul.</p>
+                  <div style="display:flex;gap:6px;">
+                    <button class="btn btn-primary btn-sm" data-nav="cases">Kasus</button>
+                    <button class="btn btn-outline btn-sm" data-nav="flashcards">Flashcard</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="module-list" id="module-list-container"></div>
+            </section>
+
+            <!-- 4. TUTOR MEDIS AI (GEMINI API) -->
+            <section class="screen" id="screen-tutor">
+              <div class="tutor-layout">
+                <div class="app-header" style="padding-bottom:6px;">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <div style="width:38px;height:38px;border-radius:13px;background:var(--grad-teal);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-glow);flex-shrink:0;">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 1 6 6c0 2.4-1.4 4.5-3.5 5.4V17h-5v-2.6A6 6 0 0 1 12 3Z"/><path d="M9.5 21h5"/></svg>
+                    </div>
+                    <div style="min-width:0;">
+                      <h2 class="page-title" style="font-size:16.5px;">Tutor Medis AI</h2>
+                      <button id="tutor-status-pill" style="border:none;background:none;padding:0;font-size:11px;font-weight:600;color:var(--teal-dark);cursor:pointer;text-align:left;" title="Klik untuk info status API Gemini">
+                        ● Memeriksa koneksi Gemini API...
+                      </button>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline btn-sm" id="btn-tutor-clear">Obrolan Baru</button>
+                </div>
+
+                <div class="chip-row" id="tutor-mode-chips" style="padding-bottom:8px;">
+                  <button class="chip active" data-mode="Patofisiologi">Patofisiologi</button>
+                  <button class="chip" data-mode="Diagnosis Banding">Diagnosis Banding</button>
+                  <button class="chip" data-mode="Interpretasi Lab">Interpretasi Lab</button>
+                  <button class="chip" data-mode="Skenario Kasus">Skenario Kasus</button>
+                  <button class="chip" data-mode="Buat Soal MCQ">Buat Soal MCQ</button>
+                  <button class="chip" data-mode="Ringkasan">Ringkasan</button>
+                </div>
+
+                <div class="tutor-chat-scroll" id="tutor-chat-messages"></div>
+
+                <div class="tutor-composer-dock">
+                  <div class="h-scroll-row" style="padding:0 0 8px;gap:6px;" id="tutor-suggested-bar"></div>
+                  <input type="file" id="tutor-file-input" accept="image/*,.pdf,.txt,.csv" hidden />
+                  <div class="tutor-input-row">
+                    <button class="icon-circle-btn" id="btn-tutor-upload" title="Unggah gambar medis atau hasil lab" style="width:32px;height:32px;border-radius:10px;border:none;background:transparent;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    </button>
+                    <input type="text" id="tutor-input" placeholder="Tanya konsep medis, patofisiologi, lab, atau buat soal..." />
+                    <button class="send-circle-btn" id="btn-tutor-send" aria-label="Kirim pertanyaan">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. PEMBELAJARAN BERBASIS KASUS -->
+            <section class="screen" id="screen-cases">
+              <div class="app-header">
+                <button class="icon-circle-btn" data-nav="home" aria-label="Kembali ke Beranda">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <div style="flex:1;">
+                  <h2 class="page-title">Simulasi Kasus Klinis</h2>
+                  <p class="page-subtitle">Penalaran Klinis &amp; Simulasi Dosis</p>
+                </div>
+                <select id="case-selector" aria-label="Pilih Kasus Klinis" style="border:1px solid var(--border);background:var(--surface);color:var(--text-primary);border-radius:10px;padding:6px 8px;font-size:12px;font-weight:600;max-width:138px;">
+                  <option value="0">Kasus 1: Kolik Renal</option>
+                  <option value="1">Kasus 2: AKI Kontras</option>
+                  <option value="2">Kasus 3: Torsio Testis</option>
+                  <option value="3">Kasus 4: GNAPS Anak</option>
+                </select>
+              </div>
+              <div class="pad-x" id="case-container"></div>
+            </section>
+
+            <!-- 6. KUIS & UJIAN -->
+            <section class="screen" id="screen-quiz">
+              <div class="app-header">
+                <div>
+                  <h2 class="page-title">Kuis &amp; Ujian</h2>
+                  <p class="page-subtitle">Vignette, USG &amp; Penilaian Otomatis</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="btn-toggle-timed">Waktu: AKTIF</button>
+              </div>
+              <div id="quiz-container"></div>
+            </section>
+
+            <!-- 7. FLASHCARD MEDIS -->
+            <section class="screen" id="screen-flashcards">
+              <div class="app-header">
+                <button class="icon-circle-btn" data-nav="learn" aria-label="Kembali ke Modul">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <div style="flex:1;">
+                  <h2 class="page-title">Flashcard Medis</h2>
+                  <p class="page-subtitle">Pengulangan Berjarak • 7 Domain</p>
+                </div>
+                <button class="btn btn-teal btn-sm" id="btn-new-flashcard">+ Kartu</button>
+                <span class="badge badge-teal" id="fc-counter-badge">1 / 14</span>
+              </div>
+
+              <div class="chip-row" id="fc-domain-chips">
+                <button class="chip active" data-domain="All">Semua</button>
+                <button class="chip" data-domain="Fisiologi">Fisiologi</button>
+                <button class="chip" data-domain="Patofisiologi">Patofisiologi</button>
+                <button class="chip" data-domain="Farmakologi">Farmakologi</button>
+                <button class="chip" data-domain="Kriteria Diagnostik">Diagnostik</button>
+                <button class="chip" data-domain="Anatomi">Anatomi</button>
+                <button class="chip" data-domain="Manifestasi Klinis">Klinis</button>
+                <button class="chip" data-domain="Terminologi Medis">Terminologi</button>
+              </div>
+
+              <div id="flashcard-view-area"></div>
+            </section>
+
+            <!-- 8. PROGRES BELAJAR -->
+            <section class="screen" id="screen-progress">
+              <div class="app-header">
+                <button class="icon-circle-btn" data-nav="home" aria-label="Kembali ke Beranda">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <div style="flex:1;">
+                  <h2 class="page-title">Progres Belajar</h2>
+                  <p class="page-subtitle">Performa Langsung &amp; Rekomendasi AI</p>
+                </div>
+                <span class="badge badge-success" id="progress-trend-badge">Sinkronisasi Aktif</span>
+              </div>
+              <div class="pad-x" id="progress-container"></div>
+            </section>
+
+            <!-- 9. PROFIL & PENGATURAN -->
+            <section class="screen" id="screen-profile">
+              <div class="app-header">
+                <div>
+                  <h2 class="page-title">Profil &amp; Pengaturan</h2>
+                  <p class="page-subtitle">Akun, Penanda &amp; Preferensi</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="btn-edit-profile">Ubah</button>
+              </div>
+
+              <div class="pad-x">
+                <div class="card" style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+                  <div id="profile-avatar-lg" style="width:54px;height:54px;border-radius:18px;background:var(--grad-brand);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:19px;font-weight:700;">MP</div>
+                  <div style="flex:1;min-width:0;">
+                    <strong id="profile-name-display" style="font-size:16px;display:block;">Maya Putri</strong>
+                    <span id="profile-level-display" style="font-size:12px;color:var(--text-secondary);display:block;">Mahasiswa Kedokteran Tahun 3 (Blok GU)</span>
+                    <span id="profile-email-display" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:5px;">maya.putri@fk.ui.ac.id</span>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <span class="badge badge-teal" id="profile-streak-badge">Runtutan 14 Hari</span>
+                      <span class="badge badge-navy" id="profile-mastery-badge">64% Penguasaan</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="chip-row" style="padding:0 0 10px;" id="profile-library-tabs">
+                  <button class="chip active" data-lib="history">Riwayat Belajar</button>
+                  <button class="chip" data-lib="saved">Materi Tersimpan</button>
+                  <button class="chip" data-lib="bookmarks">Penanda</button>
+                </div>
+                <div class="card-sm" id="profile-library-list" style="margin-bottom:16px;"></div>
+
+                <div class="section-header" style="margin-top:6px;">
+                  <span class="section-title" style="font-size:14.5px;">Preferensi Aplikasi</span>
+                </div>
+                <div class="settings-group" style="margin-bottom:16px;">
+                  <div class="settings-row">
+                    <div>
+                      <div>Mode Gelap</div>
+                      <div style="font-size:11px;color:var(--text-muted);">Tema klinis nyaman di malam hari</div>
+                    </div>
+                    <button class="toggle-switch" id="profile-dark-toggle" aria-label="Aktifkan Mode Gelap"></button>
+                  </div>
+                  <div class="settings-row">
+                    <div>
+                      <div>Teks Besar (Aksesibilitas)</div>
+                      <div style="font-size:11px;color:var(--text-muted);">Perbesar ukuran huruf bacaan</div>
+                    </div>
+                    <button class="toggle-switch" id="profile-font-toggle" aria-label="Aktifkan Teks Besar"></button>
+                  </div>
+                  <div class="settings-row">
+                    <div>
+                      <div>Pengingat Belajar Harian</div>
+                      <div style="font-size:11px;color:var(--text-muted);">07:30 WIB • Runtutan &amp; antrean SRS</div>
+                    </div>
+                    <button class="toggle-switch on" id="profile-reminder-toggle" aria-label="Aktifkan Pengingat Belajar"></button>
+                  </div>
+                  <div class="settings-row">
+                    <div>
+                      <div>Notifikasi Hitung Mundur Ujian</div>
+                      <div style="font-size:11px;color:var(--text-muted);">Peringatan Evaluasi Blok Genitourinari</div>
+                    </div>
+                    <button class="toggle-switch on" id="profile-exam-toggle" aria-label="Aktifkan Peringatan Ujian"></button>
+                  </div>
+                  <div class="settings-row" id="row-reset-progress">
+                    <div>
+                      <div style="color:var(--warning);">Atur Ulang Progres Demo</div>
+                      <div style="font-size:11px;color:var(--text-muted);">Kembalikan status modul &amp; kuis awal</div>
+                    </div>
+                    <span class="badge badge-warning">Reset</span>
+                  </div>
+                </div>
+
+                <button class="btn btn-outline" id="btn-sign-out" style="width:100%;color:var(--danger);border-color:rgba(220,38,38,0.25);">
+                  Keluar Akun
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Navigasi Bawah 5 Tab -->
+          <nav class="bottom-nav hidden" id="bottom-nav" aria-label="Navigasi Utama Aplikasi">
+            <button class="nav-tab active" data-tab="home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Beranda</span>
+            </button>
+            <button class="nav-tab" data-tab="learn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>Belajar</span>
+            </button>
+            <button class="nav-tab ai-center" data-tab="tutor">
+              <div class="ai-fab">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 1 6 6c0 2.4-1.4 4.5-3.5 5.4V17h-5v-2.6A6 6 0 0 1 12 3Z"/><path d="M9.5 21h5"/></svg>
+              </div>
+              <span>Tutor AI</span>
+            </button>
+            <button class="nav-tab" data-tab="quiz">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>Kuis</span>
+            </button>
+            <button class="nav-tab" data-tab="profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Profil</span>
+            </button>
+          </nav>
+
+          <div class="ios-home-bar-wrap" id="ios-home-bar-wrap">
+            <div class="ios-home-bar"></div>
+          </div>
+
+          <div class="phone-sheet-backdrop" id="phone-sheet-backdrop">
+            <div class="phone-sheet" id="phone-sheet-content"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Panel Spesifikasi Desktop -->
+      <aside class="inspector-panel">
+        <div>
+          <span class="badge badge-teal" style="margin-bottom:6px;">Aplikasi Penuh + Gemini AI</span>
+          <h3>Identitas Visual UROVIA</h3>
+          <p style="font-size:12px;color:#486581;margin-top:4px;">Platform pendidikan kedokteran Blok Sistem Genitourinari berbahasa Indonesia dengan proxy backend Gemini API aman.</p>
+        </div>
+
+        <div class="swatch-row">
+          <div class="swatch" style="background:#102A43;color:#fff;">#102A43<br/>Navy</div>
+          <div class="swatch" style="background:#19B5A5;color:#fff;">#19B5A5<br/>Teal</div>
+          <div class="swatch" style="background:#42C6E8;color:#102A43;">#42C6E8<br/>Cyan</div>
+          <div class="swatch" style="background:#F7FAFC;color:#102A43;border:1px solid #CBD5E1;">#F7FAFC<br/>Putih</div>
+        </div>
+
+        <div>
+          <div class="inspector-kv"><span>Tampilan</span><strong>Mobile &amp; Desktop Web</strong></div>
+          <div class="inspector-kv"><span>Backend AI</span><strong>/api/tutor (Gemini API)</strong></div>
+          <div class="inspector-kv"><span>Keamanan Key</span><strong>Env Var Server-Side</strong></div>
+          <div class="inspector-kv"><span>Bahasa</span><strong>Bahasa Indonesia Medis</strong></div>
+          <div class="inspector-kv"><span>Layar Aktif</span><strong id="inspector-active-screen">1. Onboarding</strong></div>
+        </div>
+
+        <div style="background:#F0F7FA;border-radius:14px;padding:12px;font-size:12px;color:#243B53;">
+          <strong style="display:block;margin-bottom:4px;">Fitur Fungsional Lengkap:</strong>
+          <ul style="padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+            <li><strong>Tutor AI Gemini</strong>: Konsep, patofisiologi, perbandingan, lab, kasus &amp; MCQ</li>
+            <li><strong>11 Modul GU</strong>: Ceklis sub-bab, catatan pribadi &amp; penanda</li>
+            <li><strong>4 Kasus Klinis</strong>: Penanda USG &amp; simulasi dosis CrCl</li>
+            <li><strong>12 Soal Kuis</strong>: Skor otomatis &amp; pembahasan</li>
+            <li><strong>14+ Flashcard SRS</strong>: Kartu kustom &amp; pelacakan progres</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="tutor-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

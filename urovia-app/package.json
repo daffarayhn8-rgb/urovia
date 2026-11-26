@@ -1,0 +1,13 @@
+{
+  "name": "urovia-medical-companion",
+  "version": "1.0.0",
+  "description": "UROVIA – Pendamping Belajar Medis AI untuk Blok Sistem Genitourinari",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File ./server.ps1"
+  }
+}
